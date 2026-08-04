@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="ContentApp">
+
+  <!--
+    Generate a unique GUID for your organization at https://guidgenerator.com/
+    Replace the value below before deploying.
+  -->
+  <Id>8F147D8F-204B-4105-AE04-B502D59AA358</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Kornit Digital</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Web Viewer" />
+  <Description DefaultValue="Embed live web pages directly in PowerPoint slides. Built by Kornit Digital." />
+
+  <!--
+    IconUrl must be an absolute HTTPS URL pointing to a 32x32 PNG icon.
+    Update this to your hosting server once deployed.
+  -->
+  <IconUrl DefaultValue="https://REPLACE_WITH_AZURE_URL/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://REPLACE_WITH_AZURE_URL/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://www.kornitdigital.com" />
+
+  <AppDomains>
+    <!--
+      List every domain that the add-in will navigate iframes to.
+      For an unrestricted viewer you cannot enumerate all domains here —
+      this list is used only for trusted cross-origin postMessage; it does
+      NOT restrict which URLs the iframe can load.
+    -->
+  </AppDomains>
+
+  <Hosts>
+    <!-- PowerPoint -->
+    <Host Name="Presentation" />
+    <!-- Excel (optional — remove if you only need PowerPoint) -->
+    <Host Name="Workbook" />
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Selection" />
+    </Sets>
+  </Requirements>
+
+  <DefaultSettings>
+    <!--
+      During local development this points to localhost.
+      After deploying, change this to your HTTPS hosting URL, e.g.:
+        https://your-sharepoint-site/sites/addins/WebViewer/index.html
+    -->
+    <SourceLocation DefaultValue="https://REPLACE_WITH_AZURE_URL/index.html" />
+    <RequestedWidth>800</RequestedWidth>
+    <RequestedHeight>500</RequestedHeight>
+  </DefaultSettings>
+
+  <!--
+    ReadWriteDocument is the broadest permission level.
+    This add-in only READS the current slide URL setting it previously stored
+    via Office.context.document.settings — it does NOT alter slide content.
+    You may downgrade to "Restricted" if you remove the settings persistence feature.
+  -->
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

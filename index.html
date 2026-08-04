@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Viewer</title>
+
+  <!--
+    Content Security Policy:
+    - The add-in page itself only loads scripts from our own origin and the
+      official Office.js CDN.
+    - The <iframe> is sandboxed separately (see index.html iframe attributes).
+    - No inline event handlers are used; all JS is in app.js.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+             script-src 'self' https://appsforoffice.microsoft.com;
+             style-src 'self';
+             frame-src *;
+             img-src 'self' data:;" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TOOLBAR
+  ════════════════════════════════════════════════════════════ -->
+  <div id="toolbar" class="toolbar">
+
+    <div class="toolbar-row">
+      <!-- Navigation buttons -->
+      <button id="btn-back"    class="nav-btn" title="Go back"    aria-label="Go back"    disabled>&#8592;</button>
+      <button id="btn-forward" class="nav-btn" title="Go forward" aria-label="Go forward" disabled>&#8594;</button>
+      <button id="btn-reload"  class="nav-btn" title="Reload"     aria-label="Reload">&#8635;</button>
+
+      <!-- URL bar -->
+      <input
+        id="url-input"
+        type="url"
+        class="url-bar"
+        placeholder="https://example.com"
+        aria-label="Enter website URL"
+        autocomplete="off"
+        spellcheck="false"
+      />
+
+      <!-- Load / Go button -->
+      <button id="btn-load" class="load-btn" aria-label="Load URL">Go</button>
+
+      <!-- Toggle toolbar -->
+      <button id="btn-toggle" class="toggle-btn" title="Hide toolbar" aria-label="Toggle toolbar">&#8963;</button>
+    </div>
+
+    <!-- Inline warning banner — hidden by default -->
+    <div id="warning-banner" class="warning-banner" role="alert" hidden>
+      <span id="warning-text"></span>
+      <button id="btn-dismiss-warning" class="dismiss-btn" aria-label="Dismiss">&#x2715;</button>
+    </div>
+
+  </div>
+
+  <!-- Collapsed state: only a thin strip is shown so the user can restore the toolbar -->
+  <div id="toolbar-collapsed" class="toolbar-collapsed" hidden>
+    <button id="btn-expand" class="expand-btn" title="Show toolbar" aria-label="Show toolbar">&#9660; Web Viewer</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       WEB CONTENT FRAME
+       sandbox attributes explained:
+         allow-scripts        – lets the loaded page run JS
+         allow-same-origin    – required for sites that use cookies / localStorage
+         allow-forms          – lets the loaded page submit forms
+         allow-popups         – lets the loaded page open links in new tab
+         allow-popups-to-escape-sandbox – popups are not sandboxed
+       Intentionally OMITTED:
+         allow-top-navigation – prevents the loaded page from redirecting the
+                                add-in host page (security measure)
+  ════════════════════════════════════════════════════════════ -->
+  <iframe
+    id="web-frame"
+    class="web-frame"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+    title="Embedded web page"
+    aria-label="Embedded web page"
+  ></iframe>
+
+  <!-- Placeholder shown before any URL is loaded -->
+  <div id="placeholder" class="placeholder">
+    <div class="placeholder-icon">&#127760;</div>
+    <p>Enter a website URL above and press <strong>Go</strong>.</p>
+    <p class="placeholder-note">Only <code>https://</code> URLs are supported.<br/>
+       Some websites may block embedding — see the warning banner if a page fails to load.</p>
+  </div>
+
+  <!-- Office.js — must load before app.js -->
+  <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
