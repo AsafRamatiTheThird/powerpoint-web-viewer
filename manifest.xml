@@ -19,8 +19,8 @@
     IconUrl must be an absolute HTTPS URL pointing to a 32x32 PNG icon.
     Update this to your hosting server once deployed.
   -->
-  <IconUrl DefaultValue="https://REPLACE_WITH_AZURE_URL/assets/icon-32.png" />
-  <HighResolutionIconUrl DefaultValue="https://REPLACE_WITH_AZURE_URL/assets/icon-64.png" />
+  <IconUrl DefaultValue="https://asaframatithethird.github.io/powerpoint-web-viewer/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://asaframatithethird.github.io/powerpoint-web-viewer/assets/icon-64.png" />
   <SupportUrl DefaultValue="https://www.kornitdigital.com" />
 
   <AppDomains>
@@ -51,7 +51,7 @@
       After deploying, change this to your HTTPS hosting URL, e.g.:
         https://your-sharepoint-site/sites/addins/WebViewer/index.html
     -->
-    <SourceLocation DefaultValue="https://REPLACE_WITH_AZURE_URL/index.html" />
+    <SourceLocation DefaultValue="https://asaframatithethird.github.io/powerpoint-web-viewer/index.html" />
     <RequestedWidth>800</RequestedWidth>
     <RequestedHeight>500</RequestedHeight>
   </DefaultSettings>
