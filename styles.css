@@ -113,6 +113,26 @@ body {
 }
 .toggle-btn:hover { background: #f3f2f1; }
 
+/* Zoom level label */
+.zoom-label {
+  font-size: 11px;
+  color: #605e5c;
+  min-width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Zoom label */
+.zoom-label {
+  font-size: 11px;
+  color: #605e5c;
+  min-width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
 /* ── Warning banner ───────────────────────────────────────── */
 .warning-banner {
   display: flex;

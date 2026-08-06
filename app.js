@@ -23,7 +23,24 @@ const history = {
 let frame, urlInput, btnBack, btnForward, btnReload,
     btnLoad, btnToggle, btnExpand,
     toolbar, toolbarCollapsed,
-    placeholder, warningBanner, warningText, btnDismissWarning;
+    placeholder, warningBanner, warningText, btnDismissWarning,
+    btnZoomIn, btnZoomOut, zoomLabel;
+
+/* ── Zoom ─────────────────────────────────────────────────────
+   Ctrl+Scroll is captured by PowerPoint and cannot be
+   intercepted from the add-in. Dedicated toolbar buttons
+   apply CSS zoom to the iframe instead.
+────────────────────────────────────────────────────────────── */
+var ZOOM_LEVELS = [50, 75, 100, 125, 150, 175, 200];
+var zoomIndex   = 2; // start at 100%
+
+function applyZoom() {
+  var pct = ZOOM_LEVELS[zoomIndex];
+  frame.style.zoom      = pct + "%";
+  zoomLabel.textContent = pct + "%";
+  btnZoomOut.disabled   = zoomIndex === 0;
+  btnZoomIn.disabled    = zoomIndex === ZOOM_LEVELS.length - 1;
+}
 
 /* ─────────────────────────────────────────────────────────────
    Initialisation — works both inside PowerPoint and as a
@@ -45,6 +62,9 @@ function init() {
   warningBanner       = document.getElementById("warning-banner");
   warningText         = document.getElementById("warning-text");
   btnDismissWarning   = document.getElementById("btn-dismiss-warning");
+  btnZoomIn           = document.getElementById("btn-zoom-in");
+  btnZoomOut          = document.getElementById("btn-zoom-out");
+  zoomLabel           = document.getElementById("zoom-level");
 
   // Wire up events
   btnLoad.addEventListener("click", onLoadClick);
@@ -54,6 +74,8 @@ function init() {
   btnToggle.addEventListener("click", collapseToolbar);
   btnExpand.addEventListener("click", expandToolbar);
   btnDismissWarning.addEventListener("click", hideWarning);
+  btnZoomIn.addEventListener("click", function () { if (zoomIndex < ZOOM_LEVELS.length - 1) { zoomIndex++; applyZoom(); } });
+  btnZoomOut.addEventListener("click", function () { if (zoomIndex > 0) { zoomIndex--; applyZoom(); } });
 
   // Allow pressing Enter in the URL bar to load
   urlInput.addEventListener("keydown", function (e) {
